@@ -751,7 +751,7 @@
         </div>
         <div class="progress-meta"><span id="checkCount">0 / 10 완료</span><button class="btn-text" id="btnResetCheck" type="button">초기화</button></div>
         <div id="checklist"></div>
-        <div class="tip">🕯️ <b>비서의 팁</b> — 갈비찜과 미역국을 전날 밤에 미리 만들어 두면, 당일엔 30분 만에 따뜻한 상차림이 완성돼요.</div>
+        <div class="tip">🕯️ <b>비서의 팁</b> — 떡갈비 반죽과 미역국을 전날 밤에 미리 준비해 두면, 당일엔 솥밥만 갓 지어 30분 만에 따뜻한 상차림이 완성돼요.</div>
       </div>
     </section>
 
@@ -785,7 +785,7 @@ var DEFAULT_STATE = {
   d: '2026-12-29',
   p: '까치마을',
   b: ['🎂 12.29 생일','🎓 서울대 졸업','📄 논문 통과','💼 취준 성공'],
-  m: '식전 · 국|한우 소고기 미역국\n메인 요리|특제 양념 소갈비찜\n잔치 사이드|오색 잡채 & 하트 맛살전·육전\n상큼 밸런스|알배추 겉절이\n디저트|🎂 주문제작 레터링 케이크',
+  m: '식전 · 국|한우 소고기 미역국\n메인 요리|정성 가득 솥밥\n잔치 사이드|육즙 가득 떡갈비\n상큼 밸런스|알배추 겉절이\n디저트|🎂 주문제작 레터링 케이크',
   ct: '최우수 갓생상',
   cb: '위 사람은 밤낮없는 연구로 서울대 논문과 졸업심사를 우수하게 통과하고, 치열한 취업까지 당당히 성공하여 예지에게 크나큰 자랑스러움과 감동을 안겨주었기에 이 상을 수여함.'
 };
@@ -954,7 +954,7 @@ function parseMenu(text){
 }
 function buildShareUrl(base, st){
   var b = String(base || '').split('#')[0].split('?')[0];
-  return b + '?s=' + encodeState(st);
+  return b + '?s=' + encodeState(st) + '&guest=1';
 }
 /* ===== CORE END ===== */
 </script>
@@ -1090,6 +1090,16 @@ function buildShareUrl(base, st){
   }
 
   var state = readInitialState();
+  var isGuest = false;
+  try { isGuest = new URLSearchParams(window.location.search).get("guest") === "1"; } catch (e) {}
+  if (isGuest) {
+    var dockEl = document.querySelector(".dock");
+    if (dockEl) dockEl.style.display = "none";
+    var builderEl = $("panel-builder");
+    if (builderEl) builderEl.hidden = true;
+    var wrapEl = document.querySelector(".wrap");
+    if (wrapEl) wrapEl.style.paddingBottom = "32px";
+  }
 
   /* ── render ── */
   function plainRole(v){
