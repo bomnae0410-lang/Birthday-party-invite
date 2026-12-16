@@ -525,9 +525,41 @@
     .cert{margin:0;width:100%;box-shadow:none;border-color:#B08A3E;page-break-inside:avoid;zoom:1.28}
     .cert-inner{border-color:#B08A3E}
   }
+
+/* ── BGM floating button ── */
+.bgm-btn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 950;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(198,161,91,0.55);
+  background: rgba(45,14,20,0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #F9F4EC;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+  cursor: pointer;
+  transition: transform .15s ease, background .2s ease, border-color .2s ease;
+}
+.bgm-btn:active { transform: scale(0.96); }
+.bgm-btn.playing {
+  background: rgba(156,54,66,0.92);
+  border-color: #E4CB98;
+  color: #FFFDF8;
+}
 </style>
 </head>
 <body>
+<audio id="bgmAudio" src="christmas-jazz-bgm.mp3" loop preload="auto"></audio>
+<button class="bgm-btn" id="bgmBtn" type="button" aria-label="배경음악 켜기/끄기">🎵 크리스마스 재즈</button>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <div class="sheet">
@@ -1560,6 +1592,50 @@ function buildShareUrl(base, st){
   fillForm(state);
   renderChecklist();
   setInterval(tick, 30000);
+
+  /* ── BGM (Christmas Jazz) ── */
+  var bgm = $("bgmAudio"), bgmBtn = $("bgmBtn");
+  var bgmUserPaused = false;
+  function updateBgmUi(playing){
+    if (!bgmBtn) return;
+    if (playing){
+      bgmBtn.classList.add("playing");
+      bgmBtn.textContent = "🎶 재즈 재생 중";
+    } else {
+      bgmBtn.classList.remove("playing");
+      bgmBtn.textContent = "🎵 재즈 켜기";
+    }
+  }
+  function tryPlayBgm(){
+    if (!bgm || bgmUserPaused) return;
+    bgm.volume = 0.45;
+    var p = bgm.play();
+    if (p && typeof p.then === "function"){
+      p.then(function(){ updateBgmUi(true); }).catch(function(){ updateBgmUi(false); });
+    }
+  }
+  if (bgm && bgmBtn){
+    bgm.addEventListener("play", function(){ updateBgmUi(true); });
+    bgm.addEventListener("pause", function(){ updateBgmUi(false); });
+    bgmBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (bgm.paused){
+        bgmUserPaused = false;
+        tryPlayBgm();
+      } else {
+        bgmUserPaused = true;
+        bgm.pause();
+      }
+    });
+    tryPlayBgm();
+    var unlockBgm = function(){
+      if (!bgmUserPaused && bgm.paused) tryPlayBgm();
+      document.removeEventListener("pointerdown", unlockBgm);
+      document.removeEventListener("keydown", unlockBgm);
+    };
+    document.addEventListener("pointerdown", unlockBgm, { passive: true });
+    document.addEventListener("keydown", unlockBgm, { passive: true });
+  }
 })();
 </script>
 </body>
