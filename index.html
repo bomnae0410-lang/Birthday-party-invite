@@ -572,8 +572,8 @@
           <p class="st-script">Save the Date</p>
           <div class="st-rule" aria-hidden="true"><span>✦</span></div>
           <p class="st-date" id="stDate">2026년 12월 29일 <em>화요일</em></p>
-          <p class="st-time" id="stTime">저녁 7시 · 까치마을</p>
-          <p class="st-en" id="stEn">Tuesday, December 29, 2026 · 7:00 PM<br>까치마을 · Seoul</p>
+          <p class="st-time" id="stTime">낮 12시 · 까치마을</p>
+          <p class="st-en" id="stEn">Tuesday, December 29, 2026 · 12:00 PM<br>까치마을 · Seoul</p>
         </div>
       </div>
 
@@ -584,7 +584,7 @@
           <span class="dday-sep" aria-hidden="true">·</span>
           <span class="dday-left" id="ddayLeft">27일 남았어요</span>
         </div>
-        <p class="dday-date" id="ddayDate">2026. 12. 29 (TUE) · 저녁 7시 · 까치마을</p>
+        <p class="dday-date" id="ddayDate">2026. 12. 29 (TUE) · 낮 12시 · 까치마을</p>
       </div>
     </section>
 
@@ -653,7 +653,7 @@
       <h2>파티 안내</h2>
       <p class="sec-sub">초대장을 확인하시고 마음만 표시해 주세요</p>
       <div class="info-card">
-        <div class="info-row"><span class="ik">Date</span><span class="iv" id="infoDate">2026년 12월 29일 (화) 저녁 7시</span></div>
+        <div class="info-row"><span class="ik">Date</span><span class="iv" id="infoDate">2026년 12월 29일 (화) 낮 12시</span></div>
         <div class="info-row"><span class="ik">Place</span><span class="iv" id="infoPlace">까치마을</span></div>
         <div class="info-row"><span class="ik">Dress</span><span class="iv">편한 옷 + 배고픈 위장</span></div>
       </div>
@@ -1148,7 +1148,7 @@ function buildShareUrl(base, st){
     num.classList.toggle("is-today", label === "D-DAY");
     var left = timeLeftLabel(state.d, 19);
     $("ddayLeft").textContent = left ? left + " 남았어요" : "오늘이 바로 그 날이에요 🎉";
-    $("ddayDate").textContent = formatBadge(state.d) + " · 저녁 7시 · " + state.p;
+    $("ddayDate").textContent = formatBadge(state.d) + " · 낮 12시 · " + state.p;
   }
 
   /* 날짜·장소가 기본값(레이스 카드)과 같은지 */
@@ -1159,9 +1159,9 @@ function buildShareUrl(base, st){
   function renderStdate(st){
     var d = parseIso(st.d);
     $("stDate").innerHTML = formatKoreanDate(st.d, false) + " <em>" + WEEK_KO[d.getDay()] + "요일</em>";
-    $("stTime").textContent = "저녁 7시 · " + st.p;
+    $("stTime").textContent = "낮 12시 · " + st.p;
     $("stEn").innerHTML = MONTH_EN[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear() +
-      " · 7:00 PM<br>" + esc(st.p) + " · Seoul";
+      " · 12:00 PM<br>" + esc(st.p) + " · Seoul";
     var lace = isDefaultLook(st);
     $("stdateArt").hidden = !lace;
     $("stdateCard").hidden = lace;
@@ -1180,7 +1180,7 @@ function buildShareUrl(base, st){
     $("certDate").textContent = formatKoreanDate(st.d, false);
     $("certAwarder").textContent = st.f + " 드림";
     $("certSub").textContent = certNumber(st.d) + " · " + st.ct;
-    $("infoDate").textContent = formatKoreanDate(st.d, true) + " 저녁 7시";
+    $("infoDate").textContent = formatKoreanDate(st.d, true) + " 낮 12시";
     $("infoPlace").textContent = st.p;
     renderTrophies(st.b);
     renderMenu(st.m);
